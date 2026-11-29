@@ -233,8 +233,8 @@ configured `PolicyHandler` chain.
 
 ```
 GET  /.well-known/did.json
-POST /xrpc/com.publicdomainrelay.temp.market.evaluatePolicy
-POST /xrpc/com.publicdomainrelay.temp.compute.deno.gateRegistryWorkerManifestPermissions
+POST /xrpc/computer.socialweb.market.evaluatePolicy
+POST /xrpc/computer.socialweb.compute.deno.gateRegistryWorkerManifestPermissions
 ```
 
 ## Where a policy is enforced

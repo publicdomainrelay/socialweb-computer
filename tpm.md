@@ -25,7 +25,7 @@ Two trust populations must coexist via one record set: those requiring cryptogra
 | Repo layout | **New repo `compute-attestation`** (clean ABC concept) shared by both tiers |
 | Token faces | **Dual** — keep RS256 OIDC for cloud WIF, add atproto service-auth for intra-atproto |
 | Plan scope | **Flat full-stack** — L0 + L1 + enrollment + federation as one build |
-| Namespace | **`com.publicdomainrelay.temp.compute.*`** (match existing) |
+| Namespace | **`computer.socialweb.compute.*`** (match existing) |
 | Instance DID | **did:key**, HKDF-derived per bundle load |
 | Owner/deployment DID | **did:plc** (rotation/recovery/audit log) |
 | Delegation | **In records, not token** |
@@ -58,7 +58,7 @@ trust(req) =
 
 **Assurance levels** over one record set: L0 omits `attestation`, carries deployment signature as sole evidence; L1 adds TPM quote + EAR. Relying party policy declares `minAssurance`.
 
-## Records / lexicons (`com.publicdomainrelay.temp.compute.*`)
+## Records / lexicons (`computer.socialweb.compute.*`)
 
 New lexicons (badge.blue `signatures` on each; reuse `network.attested.signature` inline + strongRef remote pattern from `signing.ts`):
 

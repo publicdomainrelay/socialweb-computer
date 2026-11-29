@@ -3,27 +3,27 @@
 // and social-web-computer (via import map).
 
 /* ── NSID constants ── */
-export const COMPUTE_VM_NSID = 'com.publicdomainrelay.temp.compute.vm';
-export const RFP_NSID = 'com.publicdomainrelay.temp.market.rfp';
-export const ACCEPT_NSID = 'com.publicdomainrelay.temp.market.accept';
-export const BID_NSID = 'com.publicdomainrelay.temp.market.bid';
-export const RECEIPT_NSID = 'com.publicdomainrelay.temp.market.receipt';
-export const EVENT_NSID = 'com.publicdomainrelay.temp.market.event';
-export const OFFERING_NSID = 'com.publicdomainrelay.temp.market.offering';
-export const POLICIES_BUILTIN_NSID = 'com.publicdomainrelay.temp.market.policies.builtin';
-export const POLICIES_SERVICE_NSID = 'com.publicdomainrelay.temp.market.policies.service';
+export const COMPUTE_VM_NSID = 'computer.socialweb.compute.vm';
+export const RFP_NSID = 'computer.socialweb.market.rfp';
+export const ACCEPT_NSID = 'computer.socialweb.market.accept';
+export const BID_NSID = 'computer.socialweb.market.bid';
+export const RECEIPT_NSID = 'computer.socialweb.market.receipt';
+export const EVENT_NSID = 'computer.socialweb.market.event';
+export const OFFERING_NSID = 'computer.socialweb.market.offering';
+export const POLICIES_BUILTIN_NSID = 'computer.socialweb.market.policies.builtin';
+export const POLICIES_SERVICE_NSID = 'computer.socialweb.market.policies.service';
 export const POLICY_NAMES = ['open', 'bidder-only-me', 'requester-only-me', 'bidder-mutuals', 'requester-mutuals', 'bidder-tangled-vouch', 'requester-tangled-vouch', 'under-4-cpus', 'bid-payload'];
 export const RBAC_NSID = 'com.fedproxy.rbac';
 export const SSH_KEY_NSID = 'com.fedproxy.sshPublicKey';
-export const SUBMIT_RFP_NSID = 'com.publicdomainrelay.temp.market.submitRfp';
-export const SUBMIT_ACCEPT_NSID = 'com.publicdomainrelay.temp.market.submitAccept';
-export const SUBMIT_BID_NSID = 'com.publicdomainrelay.temp.market.submitBid';
-export const SUBMIT_EVENT_NSID = 'com.publicdomainrelay.temp.market.submitEvent';
-export const COMPUTE_VM_DELETE_NSID = 'com.publicdomainrelay.temp.compute.events.vm.delete';
-export const REQUEST_COMPUTE_VM_NSID = 'com.publicdomainrelay.temp.gateway.requestComputeVM';
-export const DELETE_COMPUTE_NSID = 'com.publicdomainrelay.temp.gateway.deleteCompute';
+export const SUBMIT_RFP_NSID = 'computer.socialweb.market.submitRfp';
+export const SUBMIT_ACCEPT_NSID = 'computer.socialweb.market.submitAccept';
+export const SUBMIT_BID_NSID = 'computer.socialweb.market.submitBid';
+export const SUBMIT_EVENT_NSID = 'computer.socialweb.market.submitEvent';
+export const COMPUTE_VM_DELETE_NSID = 'computer.socialweb.compute.events.vm.delete';
+export const REQUEST_COMPUTE_VM_NSID = 'computer.socialweb.gateway.requestComputeVM';
+export const DELETE_COMPUTE_NSID = 'computer.socialweb.gateway.deleteCompute';
 export const VOUCH_NSID = 'sh.tangled.graph.vouch';
-export const BADGE_BLUE_KEYS_NSID = 'com.publicdomainrelay.temp.badgeBlueKeys';
+export const BADGE_BLUE_KEYS_NSID = 'computer.socialweb.badgeBlueKeys';
 
 export const CRUD_SCOPE_NSIDS = [
   COMPUTE_VM_NSID,

@@ -154,7 +154,7 @@ Passing secrets this way works by leveraging Workload Identity Federation. We
 thereby avoid storing anything sensitive in the public `compute.vm` record.
 
 - Each bid's config carries a
-  `com.publicdomainrelay.temp.compute.config.wif.simple` instance which
+  `computer.socialweb.compute.config.wif.simple` instance which
   tells the requester prior to accept what the OIDC issuer will be for the VM
   and how it's `sub` (subject) claim will be formatted.
 
@@ -247,7 +247,7 @@ brevity.
 Alice createRecord's the type of compute she wants
 
 ```yaml
-$type: com.publicdomainrelay.temp.compute.vm
+$type: computer.socialweb.compute.vm
 cpus: 2
 mem: 4G
 disk: 40G
@@ -266,10 +266,10 @@ Alice createRecord's a Request For Proposal (**rfp**) `strongRef`erencing the
 compute she wants.
 
 ```yaml
-$type: com.publicdomainrelay.temp.market.rfp
+$type: computer.socialweb.market.rfp
 payload:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:alice/com.publicdomainrelay.temp.compute.vm/3mm3dolfolz2c
+  uri: at://did:plc:alice/computer.socialweb.compute.vm/3mm3dolfolz2c
   cid: bafyrei...vm
 ```
 
@@ -277,9 +277,9 @@ Bob decides what he wants Alice to pay for the compute and createRecord's the
 payment type for his bid.
 
 ```yaml
-$type: com.publicdomainrelay.temp.market.bids.free
+$type: computer.socialweb.market.bids.free
 # Can also do x402 but haven't tested this in a while:
-# $type: com.publicdomainrelay.temp.market.bids.x402
+# $type: computer.socialweb.market.bids.x402
 # cost: 0.10
 # currency: USDC
 # frequency: hourly
@@ -291,14 +291,14 @@ Bob createRecord's a Bid (**bid**) `strongRef`erencing the compute she
 wants.
 
 ```yaml
-$type: com.publicdomainrelay.temp.market.bid
+$type: computer.socialweb.market.bid
 rfp:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:alice/com.publicdomainrelay.temp.market.rfp/3mm3doliee72s
+  uri: at://did:plc:alice/computer.socialweb.market.rfp/3mm3doliee72s
   cid: bafyrei...rfp
 payload:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:bob/com.publicdomainrelay.temp.market.bids.x402/3mm4...
+  uri: at://did:plc:bob/computer.socialweb.market.bids.x402/3mm4...
   cid: bafyrei...x402
 ```
 
@@ -316,14 +316,14 @@ Alice then createRecord's an Accept (**accept**) record which wraps her
 proof-of-payment receipt (only if not `bids.free`)
 
 ```yaml
-$type: com.publicdomainrelay.temp.market.accept
+$type: computer.socialweb.market.accept
 rfp:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:alice/com.publicdomainrelay.temp.market.rfp/3mm3doliee72s
+  uri: at://did:plc:alice/computer.socialweb.market.rfp/3mm3doliee72s
   cid: bafyrei...rfp
 bid:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:bob/com.publicdomainrelay.temp.market.bid/3mm4...
+  uri: at://did:plc:bob/computer.socialweb.market.bid/3mm4...
   cid: bafyrei...bid
 ```
 
@@ -331,36 +331,36 @@ Finally, Bob provisions the compute and issues a Receipt (**receipt**) when he
 sees the Accept.
 
 ```yaml
-$type: com.publicdomainrelay.temp.market.receipt
+$type: computer.socialweb.market.receipt
 rfp:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:alice/com.publicdomainrelay.temp.market.rfp/3mm3doliee72s
+  uri: at://did:plc:alice/computer.socialweb.market.rfp/3mm3doliee72s
   cid: bafyrei...rfp
 bid:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:bob/com.publicdomainrelay.temp.market.bid/3mm4...
+  uri: at://did:plc:bob/computer.socialweb.market.bid/3mm4...
   cid: bafyrei...bid
 accept:
   $type: com.atproto.repo.strongRef
-  uri: at://did:plc:alice/com.publicdomainrelay.temp.market.accept/3mlagijgoeb23
+  uri: at://did:plc:alice/computer.socialweb.market.accept/3mlagijgoeb23
   cid: bafyrei...accept
 ```
 
 Alice then awaits the onNetwork event
 
 ```yaml
-$type: com.publicdomainrelay.temp.compute.events.vm.onNetwork
+$type: computer.socialweb.compute.events.vm.onNetwork
 address: did-key-zq3shzasuf3hvonhlzf7z52hanqxknlrncr1in8njd3ymzfnl.xrpc.fedproxy.com
 ```
 
 ```yaml
-$type: com.publicdomainrelay.temp.market.event
+$type: computer.socialweb.market.event
 payload:
   cid: bafyreihp5j7tc6xbj4yqnzanwjsqfqasazqr6cbdthuwni3xdrgy2ymmeq
-  uri: at://did:plc:5svqtrhheairglgiiyvutzik/com.publicdomainrelay.temp.compute.events.vm.onNetwork/3mqqgq57oss26
+  uri: at://did:plc:5svqtrhheairglgiiyvutzik/computer.socialweb.compute.events.vm.onNetwork/3mqqgq57oss26
   $type: com.atproto.repo.strongRef
 receipt:
   cid: bafyreicpqkmnigboxueqaa2y6lvn7b5qjaiw46jb6mqgymlahpl3v5fal4
-  uri: at://did:plc:5svqtrhheairglgiiyvutzik/com.publicdomainrelay.temp.market.receipt/3mqqgpxvfls26
+  uri: at://did:plc:5svqtrhheairglgiiyvutzik/computer.socialweb.market.receipt/3mqqgpxvfls26
   $type: com.atproto.repo.strongRef
 ```

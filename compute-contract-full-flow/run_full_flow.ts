@@ -189,14 +189,14 @@ async function main() {
   // ── collect ALL atproto records from both repos ──────────
   async function collectRecords(label: string, pdsApi: { listRecords(did: string, collection: string, opts?: { limit?: number; cursor?: string }): Promise<{ records: Array<{ uri: string; cid: string; value: Record<string, unknown> }>; cursor?: string }> }, did: string) {
     const collections = [
-      "com.publicdomainrelay.temp.market.offering",
-      "com.publicdomainrelay.temp.market.rfp",
-      "com.publicdomainrelay.temp.market.bid",
-      "com.publicdomainrelay.temp.market.accept",
-      "com.publicdomainrelay.temp.market.receipt",
-      "com.publicdomainrelay.temp.market.policy",
-      "com.publicdomainrelay.temp.auth.allowlist.rbacDid",
-      "com.publicdomainrelay.temp.compute.vm",
+      "computer.socialweb.market.offering",
+      "computer.socialweb.market.rfp",
+      "computer.socialweb.market.bid",
+      "computer.socialweb.market.accept",
+      "computer.socialweb.market.receipt",
+      "computer.socialweb.market.policy",
+      "computer.socialweb.auth.allowlist.rbacDid",
+      "computer.socialweb.compute.vm",
     ];
     for (const col of collections) {
       try {

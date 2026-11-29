@@ -10,8 +10,8 @@ All non-reference repo changes. 2 areas: org-root (poly-repo) + deno-macos-runne
 
 **`deno-worker-instance.md`** (new, 39 lines)
 Plan for new ATProto lexicons:
-- `com.publicdomainrelay.temp.compute.deno.workerManifest` — register worker code
-- `com.publicdomainrelay.temp.compute.deno.workerInstance` — running instance of manifest
+- `computer.socialweb.compute.deno.workerManifest` — register worker code
+- `computer.socialweb.compute.deno.workerInstance` — running instance of manifest
 - Both carry badge.blue `signatures` property for cryptographic identity
 - Proposed XRPC routes: `registerWorkerManifest`, `runPersistantWorkerInstance`, `executeWorkerInstance`
 - CLI hosting modes: XRPC relay, bare port, unix socket
